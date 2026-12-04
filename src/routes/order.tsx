@@ -382,7 +382,7 @@ function OrderPage() {
     const result = orderSchema.safeParse(form);
     if (!result.success) {
       const errs: Record<string, string> = {};
-      result.error.errors.forEach((er) => {
+      result.error.issues.forEach((er) => {
         if (er.path[0]) errs[String(er.path[0])] = er.message;
       });
       setErrors(errs);
